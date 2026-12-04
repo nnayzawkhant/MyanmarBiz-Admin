@@ -32,6 +32,10 @@ Then start the development server:
 npm run dev
 ```
 
+Production builds use `.env.production` to call the deployed API directly. If
+the admin app is hosted on another origin, allow that origin in the API's
+`CORS_ALLOWED_ORIGINS` setting.
+
 Production build and static type validation:
 
 ```powershell
