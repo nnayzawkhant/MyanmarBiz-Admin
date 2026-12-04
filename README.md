@@ -15,16 +15,18 @@ npm install
 Copy-Item .env.example .env
 ```
 
-The Vite development server proxies API requests to Laravel so local sign-in
-does not require a separate CORS origin. Configure the local API prefix and,
-optionally, the backend proxy target in `.env`:
+The app calls the API directly. Configure its base URL in `.env` and allow the
+Vite development origin in the backend's `CORS_ALLOWED_ORIGINS`:
 
 ```dotenv
-VITE_API_BASE_URL=/api/v1
-API_PROXY_TARGET=http://localhost:8000
+VITE_API_BASE_URL=https://myanmarbiz-back.wasmer.app/api/v1
 VITE_APP_NAME=MyanmarBiz Admin
 VITE_APP_ENV=development
 ```
+
+Vite uses `http://localhost:5173` by default and may switch to
+`http://localhost:5174` if that port is occupied; allow the origin actually
+shown in the browser.
 
 Then start the development server:
 
